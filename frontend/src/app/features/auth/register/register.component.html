@@ -1,0 +1,50 @@
+<section class="page auth-page">
+  <div class="card">
+    <p class="eyebrow">Start here</p>
+    <h1 class="headline">Register</h1>
+    <p class="lede">Create a PocketBase user account, then continue directly to the protected dashboard.</p>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name" formControlName="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" formControlName="email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <app-form-error message="Enter a valid email address." />
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="new-password" formControlName="password">
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <app-form-error message="Use at least 8 characters." />
+        }
+      </div>
+
+      <div class="field">
+        <label for="passwordConfirm">Confirm password</label>
+        <input id="passwordConfirm" type="password" autocomplete="new-password" formControlName="passwordConfirm">
+        @if (form.controls.passwordConfirm.touched && form.controls.passwordConfirm.invalid) {
+          <app-form-error message="Confirm your password." />
+        }
+        @if (form.touched && form.hasError('passwordsMismatch')) {
+          <app-form-error message="Passwords must match." />
+        }
+      </div>
+
+      <app-form-error [message]="error()" />
+
+      <div class="actions">
+        <button class="button primary" type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Creating...' : 'Create account' }}
+        </button>
+        <a class="button" routerLink="/login">I already have an account</a>
+      </div>
+    </form>
+  </div>
+</section>

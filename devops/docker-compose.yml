@@ -1,0 +1,37 @@
+services:
+  nginx:
+    build:
+      context: ./devops/nginx
+      args:
+        ENV: prod
+    depends_on:
+      - app
+      - pocketbase
+    ports:
+      - "${NGINX_PORT:-4200}:80"
+    environment:
+      - POCKETBASE_URL=${POCKETBASE_URL:-/pb}
+      - UPLOAD_BODY_LIMIT=${UPLOAD_BODY_LIMIT:-20MB}
+
+  app:
+    image: angular-pocketbase-template-app-prod
+    build:
+      context: .
+      dockerfile: devops/docker/app/Dockerfile
+    expose:
+      - "80"
+
+  pocketbase:
+    build:
+      context: ./pocketbase
+    environment:
+      - UPLOAD_BODY_LIMIT=${UPLOAD_BODY_LIMIT:-20MB}
+    ports:
+      - "${POCKETBASE_PORT:-8090}:8090"
+    expose:
+      - "8090"
+    volumes:
+      - pb_data:/pb/pb_data
+
+volumes:
+  pb_data:

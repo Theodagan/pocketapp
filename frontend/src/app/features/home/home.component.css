@@ -1,0 +1,15 @@
+.hero .card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .card::after {
+  content: '';
+  position: absolute;
+  right: -8rem;
+  top: -8rem;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 999px;
+  background: rgba(50, 86, 212, 0.12);
+}

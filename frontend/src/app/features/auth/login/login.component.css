@@ -1,0 +1,9 @@
+.auth-page .card {
+  display: grid;
+  gap: 1rem;
+}
+
+button[disabled] {
+  cursor: wait;
+  opacity: 0.7;
+}
