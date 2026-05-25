@@ -106,4 +106,4 @@ migrate:
 	$(COMPOSE) exec pocketbase /pb/pocketbase migrate
 
 test:
-	npm --prefix "$(FRONTEND_DIR)" test -- --runInBand
+	cd "$(FRONTEND_DIR)" && bun run test -- --runInBand

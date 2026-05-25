@@ -39,8 +39,8 @@ Included auth pieces:
 
 ```bash
 cd frontend
-npm install
-npm start
+bun install
+bun run start
 ```
 
 The frontend defaults to `POCKETBASE_URL=/pb`, so use the full Docker stack for auth unless you also proxy PocketBase locally.
